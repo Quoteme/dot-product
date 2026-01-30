@@ -77,7 +77,7 @@ function App() {
             </mesh>
           </group>
 
-          <group position={new Vector3(calcArcCos, innerProduct, 0)}>
+          <group position={new Vector3(calcArcCos, 0, 0)}>
             <Text
               color="blue"
               anchorX="left"
@@ -91,6 +91,10 @@ function App() {
               <meshBasicMaterial color="blue" />
             </mesh>
           </group>
+          <mesh position={new Vector3(calcArcCos, innerProduct, 0)}>
+            <sphereGeometry args={[0.15, 4, 4]} />
+            <meshBasicMaterial color="gray" />
+          </mesh>
         </Canvas>
       </div>
       <span>
