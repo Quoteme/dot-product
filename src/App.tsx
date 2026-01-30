@@ -1,11 +1,9 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
 import { Canvas } from "@react-three/fiber";
-import { Html, OrbitControls } from "@react-three/drei";
-import { GridHelper, Vector3 } from "three";
-import { re, acos, cos, sin, chain } from "mathjs";
+import { OrbitControls } from "@react-three/drei";
+import { Vector3 } from "three";
+import { cos, sin, chain } from "mathjs";
 import { Text } from "@react-three/drei";
 import SineCurve from "./SineCurve";
 import { MathJax } from "better-react-mathjax";
