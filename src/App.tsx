@@ -5,7 +5,7 @@ import "./App.css";
 import { Canvas } from "@react-three/fiber";
 import { Html, OrbitControls } from "@react-three/drei";
 import { GridHelper, Vector3 } from "three";
-import { re, acos, cos, sin } from "mathjs";
+import { re, acos, cos, sin, chain } from "mathjs";
 import { Text } from "@react-three/drei";
 import SineCurve from "./SineCurve";
 import { MathJax } from "better-react-mathjax";
@@ -14,7 +14,8 @@ function App() {
   const [angle, setAngle] = useState(0);
   const v1 = new Vector3(1, 0, 0);
   const v2 = new Vector3(cos(angle), 0, sin(angle));
-  const innerProduct = v1.dot(v2);
+  const innerProduct: number = v1.dot(v2);
+  const calcArcCos = chain(innerProduct).acos().re().done();
 
   return (
     <>
@@ -78,9 +79,7 @@ function App() {
             </mesh>
           </group>
 
-          <group
-            position={new Vector3(re(acos(innerProduct)), innerProduct, 0)}
-          >
+          <group position={new Vector3(calcArcCos, innerProduct, 0)}>
             <Text
               color="blue"
               anchorX="left"
@@ -102,7 +101,7 @@ function App() {
       </span>
       <span>
         <MathJax>{`\\(\\arccos\\left(\\frac{\\langle v_1, v_2 \\rangle}{\\||v_1\\||\\||v_2\\||}\\right)\\)`}</MathJax>{" "}
-        = {acos(innerProduct)}
+        = {calcArcCos}
       </span>
     </>
   );

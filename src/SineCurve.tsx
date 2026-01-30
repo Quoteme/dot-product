@@ -1,12 +1,11 @@
 import { Line } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { cos, pi } from "mathjs";
-import { useMemo, useRef } from "react";
-import { Vector3, type Mesh } from "three";
+import { Vector3 } from "three";
 
 export default function SineCurve() {
   // Move the line backward as camera/player moves forward
-  useFrame(({ camera }) => {});
+  useFrame(() => {});
 
   const points = (x0: number, x1: number, n: number) =>
     [...Array(n).keys()].map((i) => {
